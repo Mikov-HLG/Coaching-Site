@@ -86,3 +86,20 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 .book form { display: grid; gap: 10px; }
 .book input { font: inherit; font-size: 16px; padding: 14px; border-radius: 12px; border: 2px solid #333; background: #1a1a1a; color: #f5f1ec; min-height: 50px; }
 .ok { margin-top: 10px; color: var(--or); font-weight: 600; }
+
+/* Тест „Кой съм аз?“ */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--card); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; }
+.chip:hover { border-color: var(--or); }
+.chip.sel { border-color: var(--or); background: var(--or2); }
+.chip b { color: var(--or); }
+.txtstep input, .txtstep textarea { width: 100%; font: inherit; font-size: 16px; padding: 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.txtstep input:focus, .txtstep textarea:focus { border-color: var(--or); outline: none; }
+.txtfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; color: var(--soft); font-size: 14px; }
+.txtfoot .cta { padding: 12px 26px; min-height: 48px; font-size: 16px; }
+.cta:disabled { opacity: .4; cursor: default; filter: none; }
+.cards { display: grid; gap: 16px; margin-top: 30px; }
+.cards .focus { margin-top: 0; }
+.cards .focus p + p { margin-top: 8px; }
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.note { font-size: 13px; color: var(--soft); text-align: center; }
