@@ -3,10 +3,11 @@ type Props = {
   labels?: string[];
   size?: number;
   className?: string;
+  highlight?: number[]; // кои сектори да са оранжеви (по подразбиране най-ниският)
 };
 
 /** Колелото на живота: по един сектор за всяка област. */
-export default function Wheel({ values, labels, size = 400, className }: Props) {
+export default function Wheel({ values, labels, size = 400, className, highlight }: Props) {
   const c = size / 2;
   const R = size / 2 - (labels ? 62 : 10);
   const n = values.length;
@@ -24,7 +25,7 @@ export default function Wheel({ values, labels, size = 400, className }: Props) 
         const a0 = -Math.PI / 2 + i * step + 0.02;
         const a1 = a0 + step - 0.04;
         const rr = R * Math.max(v, 0.04);
-        const low = labels && v === min;
+        const low = labels && (highlight ? highlight.includes(i) : v === min);
         const fill = low || !labels ? "var(--or)" : "var(--ink)";
         const opacity = labels ? (low ? 1 : 0.85) : 0.35 + 0.65 * v;
         const am = a0 + step / 2 - 0.02;

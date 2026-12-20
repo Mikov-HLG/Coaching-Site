@@ -152,9 +152,11 @@ export function buildSteps(ans: Answers): Step[] {
     { id: "m3_rank", module: 3, kind: "rank", text: "Подреди ги от най-важната към по-малко важната. Докосвай ги по ред." },
   );
   const ranked = Array.isArray(ans.m3_rank) && ans.m3_rank.length === 5 ? ans.m3_rank : Array.isArray(ans.m3_pick) ? ans.m3_pick : [];
-  ranked.forEach((v, i) =>
-    steps.push({ id: `m3_rate_${i}`, module: 3, kind: "scale", area: v, text: "Доколко животът ти днес отразява тази ценност?", scale: "val" }),
-  );
+  // Винаги 5 стъпки за оценка, за да не скача процентът назад след избора на ценности.
+  for (let i = 0; i < 5; i++) {
+    const v = typeof ranked[i] === "string" ? ranked[i] : `Ценност ${i + 1}`;
+    steps.push({ id: `m3_rate_${i}`, module: 3, kind: "scale", area: v, text: "Доколко животът ти днес отразява тази ценност?", scale: "val" });
+  }
 
   STYLE_QS.forEach((q, i) =>
     steps.push({ id: `m4_${i}`, module: 4, kind: "style", text: q.text, options: [...q.opts], order: shuffled(4, i + 7) }),

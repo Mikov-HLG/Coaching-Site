@@ -11,6 +11,7 @@ export default function Assessment() {
   const [cur, setCur] = useState(0);
   const [done, setDone] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   // Пазим прогреса в браузъра, за да може човек да продължи по-късно.
   useEffect(() => {
@@ -51,6 +52,7 @@ export default function Assessment() {
     });
   }
   function reset() {
+    setConfirmReset(false);
     setAns({});
     setCur(0);
     setDone(false);
@@ -75,6 +77,19 @@ export default function Assessment() {
           </span>
           <span>{pct}%</span>
         </div>
+        {confirmReset && (
+          <div className="confirm" role="alertdialog">
+            <p>Сигурен ли си? Всички отговори досега ще бъдат изтрити.</p>
+            <div>
+              <button className="ghost" onClick={() => setConfirmReset(false)}>
+                Не, продължавам
+              </button>
+              <button className="danger" onClick={reset}>
+                Да, започни отначало
+              </button>
+            </div>
+          </div>
+        )}
         {"area" in step && step.area && <span className="area">{step.area}</span>}
         <h2>{step.text}</h2>
 
@@ -143,8 +158,10 @@ export default function Assessment() {
           <button className="ghost" disabled={cur === 0} onClick={() => setCur(cur - 1)}>
             ← Назад
           </button>
-          <button className="ghost" onClick={reset}>
-            Започни отначало
+        </div>
+        <div className="restart">
+          <button className="link" onClick={() => setConfirmReset(true)}>
+            Започни теста отначало
           </button>
         </div>
       </div>
@@ -228,6 +245,7 @@ function RankStep({ items, onDone }: { items: string[]; onDone: (v: string[]) =>
 }
 
 function Result({ ans, onReset }: { ans: Answers; onReset: () => void }) {
+  const [ask, setAsk] = useState(false);
   const s = score(ans);
   return (
     <section className="result">
@@ -245,7 +263,12 @@ function Result({ ans, onReset }: { ans: Answers; onReset: () => void }) {
       </div>
       <div className="wrap">
         <div className="rgrid">
-          <Wheel className="wheel" values={s.areas.map((a) => a.R / 10)} labels={s.areas.map((a) => a.short)} />
+          <Wheel
+            className="wheel"
+            values={s.areas.map((a) => a.R / 10)}
+            labels={s.areas.map((a) => a.short)}
+            highlight={s.areas.flatMap((a, i) => (s.priorities.some((p) => p.key === a.key) ? [i] : []))}
+          />
           <div className="rows">
             {s.areas.map((a) => {
               const top = s.priorities.some((p) => p.key === a.key);
@@ -296,9 +319,23 @@ function Result({ ans, onReset }: { ans: Answers; onReset: () => void }) {
           </p>
         </div>
         <div className="center">
-          <button className="ghost" onClick={onReset}>
-            Направи теста отново
-          </button>
+          {ask ? (
+            <div className="confirm">
+              <p>Резултатът ще бъде изтрит. Сигурен ли си?</p>
+              <div>
+                <button className="ghost" onClick={() => setAsk(false)}>
+                  Не
+                </button>
+                <button className="danger" onClick={onReset}>
+                  Да, направи теста отново
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button className="link" onClick={() => setAsk(true)}>
+              Направи теста отново
+            </button>
+          )}
         </div>
         <p className="note">Тестова версия. Плащането и докладът с AI предстоят.</p>
       </div>
